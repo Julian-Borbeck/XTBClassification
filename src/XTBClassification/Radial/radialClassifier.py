@@ -1,6 +1,6 @@
 import numpy as np
 
-def radial_ranker(radius: np.array, angle: np.array = None, element: np.array = None):
+def radial_ranker(radius, angle = None, element = None):
     
     r0 = -1 # Radius with peak of the normal distribution of positive labels (positions with uncertainty)
     sigma = 0.4 # Broadness of peak, outside is predicted as negative, inside as positive
@@ -24,7 +24,7 @@ def radial_ranker(radius: np.array, angle: np.array = None, element: np.array = 
         case _:
             return np.exp(-((r - r0)**2) / (2 * sigma**2)) #No angle
 
-def radial_selector(radius: np.array, n: int = None, threshhold: float = None, angle: np.array = None, element: np.array = None):
+def radial_selector(radius, n = None, threshhold = None, angle = None, element= None):
 
     ranking = radial_ranker(radius, angle, element)
 

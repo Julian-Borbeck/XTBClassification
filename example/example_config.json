@@ -1,0 +1,27 @@
+[
+  {
+    "receptor_xyz": "example_assets/methanethiol.xyz",
+    "receptor_esp": "example_assets/methanethiol.pmp2re.esp.cube",
+    "receptor_eldens": "example_assets/methanethiol.eldens.cube",
+    "ligands": [
+      {
+        "ligand_xyz": "example_assets/ligands/Bromobenzene/bromobenzene_x.xyz",
+        "ligand_esp": "example_assets/ligands/Bromobenzene/bromobenzene.pmp2re.esp.cube",
+        "ligand_eldens": "example_assets/ligands/Bromobenzene/bromobenzene.eldens.cube",
+        "sdf_files": [
+          "example_assets/ligands/Bromobenzene/sdf/METHOD_0.TAR_project_bromobenzene_x_000_results.sdf",
+          "example_assets/ligands/Bromobenzene/sdf/METHOD_0.TAR_project_bromobenzene_x_001_results.sdf"
+        ]
+      },
+      {
+        "ligand_xyz": "example_assets/ligands/Iodobenzene/iodobenzene_x.xyz",
+        "ligand_esp": "example_assets/ligands/Iodobenzene/iodobenzene.pmp2re.esp.cube",
+        "ligand_eldens": "example_assets/ligands/Iodobenzene/iodobenzene.eldens.cube",
+        "sdf_files": [
+          "example_assets/ligands/Iodobenzene/sdf/METHOD_0.TAR_project_iodobenzene_x_000_results.sdf",
+          "example_assets/ligands/Iodobenzene/sdf/METHOD_0.TAR_project_iodobenzene_x_001_results.sdf"
+        ]
+      }
+    ]
+  }
+]
