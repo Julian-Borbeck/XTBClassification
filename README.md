@@ -58,3 +58,14 @@ This pipeline was designed to enable the prediction of new molecules, optionally
 
 ## Quickstart
 see examples/example.py
+
+## Installation
+First clone the repository from GitHub:
+```
+git clone https://github.com/Julian-Borbeck/XTBClassification.git
+cd XTBClassification
+```
+Install dependencies and package:
+```
+pip install -e .
+```
