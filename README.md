@@ -40,12 +40,34 @@ A usage example can be found in the folder `/example`, along with an example con
 This package works off of the following modelling approaches:
 
 To simplify the task from a regression into a classification problem, uncertainty is threshholded under an assumption of a normal distribution. A threshhold of 3 * the standard deviation is applied, with samples above labeled as uncertain.
-For the machine learning modelling, we derive a set of SE(3) invariant features. This includes simple descriptors, such as the angle of the benzol ring to the receptor surface, the angle of the closest atom and its neighbor (usually either halogen - carbon or carbon - hydrogen) to the surface of the receptor, the distance between surface of the receptor and the closest ligand atoms VWD surface, a computed QM interaction energy, which needs to be supplied in the SDF files along with the uncertainty, aswell as a set of radially aggregated descriptors for the electrostatic potential and the electron density of ligand and receptor.
+For the machine learning modelling, we derive a set of SE(3) invariant features. This includes simple descriptors, such as the angle of the benzene ring to the receptor surface, the angle of the closest atom and its neighbor (usually either halogen - carbon or carbon - hydrogen) to the surface of the receptor, the distance between surface of the receptor and the closest ligand atoms VWD surface, a computed QM interaction energy, which needs to be supplied in the SDF files along with the uncertainty, aswell as a set of radially aggregated descriptors for the electrostatic potential and the electron density of ligand and receptor.
 
 These radial features are derived by taking a set of radii around a point, aggregating all points on these radii (within a tolerance t around the radius), and reporting the sum and standard deviation. This is sampled once per ligand for the receptor from the centroid of the closest ligand atom, aswell as n times for the ligand along the vector from closest ligand atom to the VDW surface. 
 
-## Radial Gaussian Classifier
- In preliminary tests, it was shown that for our test system methanethiol, a lot of the uncertainty could be explained by overlaps in the VWD radii of receptor and ligand. Due to this, we expose a simple baseline model, the Radial Gaussian Classifier, which assumes that most of the error is distributed around this boundary and therefore classifies by distance via a gaussian and threshhold  to this boundary. Optionally we also plan to add functionality to this classifier that enables the classification to be refined via information about the angle and element of the closest atom to the receptor.
+## Naive Bayes Gaussian Classifier
+ In preliminary tests, it was shown that for our test system methanethiol, a lot of the uncertainty could be explained by overlaps in the VWD radii of receptor and ligand. Due to this, we expose a simple baseline model, a Naive Bayes Gaussian Classifier, which assumes that most of the error is distributed around this boundary, optionally in combination with the angle of the benzene ring to the surface and the angle of the closest ligand atom, its closest atom (which is usually a carbon if the atom is a halogen or a hydrogen/carbon if the atom is a carbon/hydrogen) to the surface. For each feature, the class-conditional distribution is assumed to be Gaussian
+
+ Let $X = (x_0, x_1, ..., x_i) $ be our feature vector, $y \in \{0,1\}$ be the label 
+
+ We compute a log odds score of 
+ 
+ $log \frac{P(y = 1 | X)}{P(y = 0 | X)}$
+
+ As 
+
+ $P(y = c | X) \propto P(X | y = c) \cdot P(y = c)$ (Bayes Theorem)
+
+ We can write:
+
+ $log \frac{P(y = 1 | X)}{P(y = 0 | X)} = log(\frac{P(X | y = 1)}{P(X | y = 0)}) + log(\frac{P(y = 1)}{P(y = 0)})$
+
+ We approximate under the assumption of a normal distribution per label:
+
+ $x_i∣y =  c \sim \mathcal{N}(\mu_{i,c},\,\sigma_{i,c}^{2})\ $
+
+ Under the assumption of independence of the features $X = (x_0, x_1, ..., x_i)$ we therefore get the Naive Bayes score as:
+
+ $s(X) = log(\frac{P(y = 1)}{P(y = 0)}) + \sum_{x_i \in X} log(\frac{P(x_i | y = 1)}{P(x_i | y = 0)})$
 
 ## Machine Learning Pipeline
 The common way to predict uncertainty with this model is the following pipeline. First, a config.json file is created as outlined above.

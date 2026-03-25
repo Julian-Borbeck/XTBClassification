@@ -1,0 +1,19 @@
+[
+  {
+    "receptor_xyz": "example_assets/methanethiol.xyz",
+    "ligands": [
+      {
+        "sdf_files": [
+          "example_assets/ligands/Bromobenzene/sdf/METHOD_0.TAR_project_bromobenzene_x_000_results.sdf",
+          "example_assets/ligands/Bromobenzene/sdf/METHOD_0.TAR_project_bromobenzene_x_001_results.sdf"
+        ]
+      },
+      {
+        "sdf_files": [
+          "example_assets/ligands/Iodobenzene/sdf/METHOD_0.TAR_project_iodobenzene_x_000_results.sdf",
+          "example_assets/ligands/Iodobenzene/sdf/METHOD_0.TAR_project_iodobenzene_x_001_results.sdf"
+        ]
+      }
+    ]
+  }
+]

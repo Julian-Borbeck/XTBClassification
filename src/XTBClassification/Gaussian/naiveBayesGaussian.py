@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 from scipy.stats import norm
 
 def fit_gaussian(df, features, label_col, eps=1e-6):
@@ -28,7 +29,7 @@ def fit_gaussian(df, features, label_col, eps=1e-6):
     
     return params, priors
 
-def fit_gaussian_elements(df, features, label_col, eps = 1e-6, element_col):
+def fit_gaussian_elements(df, features, label_col, element_col, eps = 1e-6, ):
 
     element_params = {}
 
@@ -60,3 +61,25 @@ def compute_scores(df, params, priors, features):
     out["pred_proba"] = 1 / (1 + np.exp(-out["combined_score"]))
 
     return out
+
+def print_gaussian_params(element_params, precision=3):
+    def fmt(x):
+        return f"{x:.{precision}f}"
+
+    for element, content in element_params.items():
+        print(f"\n=== Element: {element} ===")
+        
+        params = content["params"]
+        priors = content["priors"]
+
+        print("  Priors:")
+        for cls, p in priors.items():
+            print(f"    Class {cls}: {fmt(p)}")
+
+        print("  Features:")
+        for feature, cls_dict in params.items():
+            print(f"    {feature}:")
+            for cls, stats in cls_dict.items():
+                mu = fmt(stats["mu"])
+                sigma = fmt(stats["sigma"])
+                print(f"      Class {cls}: μ = {mu}, σ = {sigma}")
