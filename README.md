@@ -34,6 +34,8 @@ This data needs to be supplied to the package in the form of a json config file 
 ]
 ```
 
+Alternatively, the esp and eldens files aswell as the ligand_xyz file are not needed if working with the Naive Bayes Gaussian Classifier. In this case `isMlSchema = False` needs to be passed to `load_json_and_validate`.
+
 A usage example can be found in the folder `/example`, along with an example config.json
 
 ## Modelling and Features
@@ -69,6 +71,9 @@ These radial features are derived by taking a set of radii around a point, aggre
 
  $s(X) = log(\frac{P(y = 1)}{P(y = 0)}) + \sum_{x_i \in X} log(\frac{P(x_i | y = 1)}{P(x_i | y = 0)})$
 
+For the prediction of new labels, the function `gaussian_selector` can be used. This function takes as parameter either a predicted log odds threshhold above which the indices of samples should be returned, or a number of samples for which the indices of the top scoring predicted samples should be returned. The rest of the pipeline is as explained in the following section, with the difference being that `create_feature_df_gaussian` is used instead.
+Parameters can be estimated for all selected features, which should be passed as a list of column names as string, using `fit_gaussian_elements`.
+
 ## Machine Learning Pipeline
 The common way to predict uncertainty with this model is the following pipeline. First, a config.json file is created as outlined above.
 This file can be loaded via `load_json_and_validate`. The resulting config file can be used to generate a dataset of features in a pandas dataframe via `create_feature_df`. For this, the aggregation parameters, aswell as a maximum energy threshhold need to be specified.
@@ -79,7 +84,7 @@ The resulting dataframe can be used to train and evaluate a random forest machin
 This pipeline was designed to enable the prediction of new molecules, optionally on new receptors. For this the function `create_feature_df` should be called with `contains_std` set to `False`. For the prediction of new labels, the function `ml_selector` can be used. This function takes as parameter either a predicted probability threshhold above which the indices of samples should be returned, or a number of samples for which the indices of the top scoring predicted probability samples should be returned.
 
 ## Quickstart
-see examples/example.py
+see examples/example_script.py and examples/example_gaussian.py
 
 ## Installation
 First clone the repository from GitHub:
