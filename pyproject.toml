@@ -7,7 +7,7 @@ name = "XTBClassification"
 version = "0.1.0"
 description = "XTB Classification Package to help investigate the uncertainty of Models."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 
 authors = [
     { name = "Julian Borbeck", email = "julian.borbeck@student.uni-tuebingen.de" }
@@ -17,7 +17,7 @@ keywords = ["cheminformatics", "machine-learning"]
 
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.10",
     "Operating System :: OS Independent"
 ]
 
